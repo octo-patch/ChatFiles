@@ -40,6 +40,11 @@ export const KeySettings: FC<Props> = ({
         onKeyConfigurationChange(fromKeyConfiguration);
     };
 
+    const handleMiniMaxSubmit = () => {
+        fromKeyConfiguration.apiType = ModelType.MINIMAX;
+        onKeyConfigurationChange(fromKeyConfiguration);
+    };
+
     const handleApiModelSelect = (value: string) => {
         setFromKeyConfiguration({
             ...fromKeyConfiguration,
@@ -58,16 +63,17 @@ export const KeySettings: FC<Props> = ({
         <>
             <Sheet>
                 <SheetTrigger asChild>
-                    <Button ref={keyConfigurationButtonRef} className="w-64 dark:border-gray-50" variant="outline">OpenAI API Key Settings</Button>
+                    <Button ref={keyConfigurationButtonRef} className="w-64 dark:border-gray-50" variant="outline">API Key Settings</Button>
                 </SheetTrigger>
                 <SheetContent position="left" size="sm">
                     <SheetHeader>
-                    <SheetTitle>OpenAI Key Configuration</SheetTitle>
+                    <SheetTitle>API Key Configuration</SheetTitle>
                     </SheetHeader>
                     <Tabs defaultValue="openai" className="w-full mt-4">
-                        <TabsList className="grid w-full grid-cols-2">
+                        <TabsList className="grid w-full grid-cols-3">
                             <TabsTrigger value="openai">OpenAI</TabsTrigger>
                             <TabsTrigger value="azure openai">Azure OpenAI</TabsTrigger>
+                            <TabsTrigger value="minimax">MiniMax</TabsTrigger>
                         </TabsList>
                         <TabsContent value="openai">
                             <Card>
@@ -137,6 +143,39 @@ export const KeySettings: FC<Props> = ({
                             <CardFooter>
                                 <SheetClose asChild>
                                     <Button className="mx-auto mt-4 w-64" type="submit" onClick={handleAzureOpenAISubmit}>Save</Button>
+                                </SheetClose>
+                            </CardFooter>
+                            </Card>
+                        </TabsContent>
+                        <TabsContent value="minimax">
+                            <Card>
+                            <CardHeader>
+                                <CardTitle>MiniMax</CardTitle>
+                                <CardDescription className='pt-4'>
+                                Make changes to your MiniMax API Key here. Click save when you are done. We will not store your API Key.
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-2">
+                                <div className="space-y-2">
+                                <Label htmlFor="minimaxkey">Key</Label>
+                                <Input id="minimaxkey" type="password" placeholder="eyJ..." name="minimaxApiKey" value={fromKeyConfiguration.minimaxApiKey} onChange={handleChange}/>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="minimaxmodel">Model</Label>
+                                    <Select value={fromKeyConfiguration.apiModel} onValueChange={handleApiModelSelect}>
+                                        <SelectTrigger className="w-full">
+                                            <SelectValue placeholder="MiniMax-M2.7" defaultValue={fromKeyConfiguration.apiModel} />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="MiniMax-M2.7">MiniMax-M2.7</SelectItem>
+                                            <SelectItem value="MiniMax-M2.7-highspeed">MiniMax-M2.7-highspeed</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                            </CardContent>
+                            <CardFooter>
+                                <SheetClose asChild>
+                                    <Button className="mx-auto mt-4 w-64" type="submit" onClick={handleMiniMaxSubmit}>Save</Button>
                                 </SheetClose>
                             </CardFooter>
                             </Card>

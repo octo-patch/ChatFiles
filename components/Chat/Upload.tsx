@@ -118,6 +118,7 @@ export const Upload = ({
                 'x-azure-api-version': keyConfiguration.azureApiVersion ?? '',
                 'x-azure-deployment-name': keyConfiguration.azureDeploymentName ?? '',
                 'x-azure-embedding-deployment-name': keyConfiguration.azureEmbeddingDeploymentName ?? '',
+                'x-minimax-api-key': keyConfiguration.minimaxApiKey ?? '',
             },
             body: JSON.stringify({
                 fileName: fileName,

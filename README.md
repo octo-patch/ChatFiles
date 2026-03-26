@@ -50,6 +50,7 @@ npm run dev
 
 - [x] Chat with GPT-3.5
 - [x] Chat with file by langchainjs and supabase vector db.
+- [x] Support multiple LLM providers: OpenAI, Azure OpenAI, and [MiniMax](https://www.minimaxi.com)
 
 
 ## Star History

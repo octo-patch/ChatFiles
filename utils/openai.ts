@@ -3,6 +3,8 @@ import { OpenAIChat } from "langchain/llms/openai";
 import {CallbackManager} from "langchain/callbacks";
 import {NextApiResponse} from "next";
 
+const MINIMAX_API_BASE = 'https://api.minimax.io/v1';
+
 export const getModel = async (keyConfiguration: KeyConfiguration, res: NextApiResponse) => {
     if (keyConfiguration.apiType === ModelType.AZURE_OPENAI) {
         return new OpenAIChat({
@@ -12,6 +14,17 @@ export const getModel = async (keyConfiguration: KeyConfiguration, res: NextApiR
             azureOpenAIApiInstanceName: keyConfiguration.azureInstanceName,
             azureOpenAIApiDeploymentName: keyConfiguration.azureDeploymentName,
             azureOpenAIApiVersion: keyConfiguration.azureApiVersion,
+            callbacks: getCallbackManager(res),
+        });
+    } else if (keyConfiguration.apiType === ModelType.MINIMAX) {
+        return new OpenAIChat({
+            temperature: 0.9,
+            modelName: keyConfiguration.apiModel || 'MiniMax-M2.7',
+            streaming: true,
+            openAIApiKey: keyConfiguration.minimaxApiKey,
+            configuration: {
+                basePath: MINIMAX_API_BASE,
+            },
             callbacks: getCallbackManager(res),
         });
     } else {
@@ -34,6 +47,17 @@ export const getChatModel = async (keyConfiguration: KeyConfiguration, res: Next
             azureOpenAIApiInstanceName: keyConfiguration.azureInstanceName,
             azureOpenAIApiDeploymentName: keyConfiguration.azureDeploymentName,
             azureOpenAIApiVersion: keyConfiguration.azureApiVersion,
+            callbacks: getCallbackManager(res),
+        });
+    } else if (keyConfiguration.apiType === ModelType.MINIMAX) {
+        return new OpenAIChat({
+            temperature: 0.9,
+            modelName: keyConfiguration.apiModel || 'MiniMax-M2.7',
+            streaming: true,
+            openAIApiKey: keyConfiguration.minimaxApiKey,
+            configuration: {
+                basePath: MINIMAX_API_BASE,
+            },
             callbacks: getCallbackManager(res),
         });
     } else {
